@@ -1,31 +1,42 @@
-# Análise de Ranking de Times de eSports
+# 🎮 Rank de Times de eSports
 
-Este projeto realiza a análise de desempenho de times de eSports utilizando o algoritmo PageRank, baseado nos resultados de partidas obtidas da API do BO3.gg.
+[![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-## 🚀 Funcionalidades
+Este projeto implementa um sistema avançado de ranking para times de eSports, utilizando o algoritmo PageRank do NetworkX. O sistema coleta dados de partidas de uma API, constrói um grafo direcionado de vitórias/derrotas e calcula a classificação dos times com base em seu desempenho e força dos adversários.
 
-- Coleta de dados de partidas através da API do BO3.gg
-- Cálculo de ranking utilizando o algoritmo PageRank
-- Geração de relatórios em CSV
-- Suporte a múltiplos jogos (através do parâmetro `DISCIPLINE_ID`)
+## ✨ Recursos
+
+- Coleta automática de dados de partidas via API
+- Construção de grafo de relacionamentos entre times
+- Cálculo de ranking usando PageRank personalizado
+- Exibição detalhada de estatísticas
+- Exportação para CSV
+- Suporte a cache de nomes de times
 
 ## 📋 Pré-requisitos
 
 - Python 3.8+
-- Conta no GitHub (para clonar e enviar atualizações)
+- pip (gerenciador de pacotes do Python)
+- Acesso à internet (para requisições à API)
 
-## 🛠️ Instalação
+## 🚀 Instalação Rápida
 
 1. Clone o repositório:
    ```bash
-   git clone https://github.com/seu-usuario/Rank.git
+   git clone https://github.com/Karmaroc/Rank.git
    cd Rank
    ```
 
 2. Crie e ative um ambiente virtual (recomendado):
    ```bash
+   # Windows
    python -m venv .venv
-   .venv\Scripts\activate  # Windows
+   .venv\Scripts\activate
+   
+   # Linux/MacOS
+   python3 -m venv .venv
+   source .venv/bin/activate
    ```
 
 3. Instale as dependências:
@@ -33,51 +44,72 @@ Este projeto realiza a análise de desempenho de times de eSports utilizando o a
    pip install -r requirements.txt
    ```
 
-## 🚦 Como usar
+## 🎯 Como Usar
 
-1. Configure as variáveis no arquivo `core_rank.py` conforme necessário:
-   - `TEAM_ID`: ID do time principal para análise
-   - `DISCIPLINE_ID`: ID do jogo (ex: 8 para Mobile Legends)
-   - `params`: Parâmetros adicionais da API
-
-2. Execute o script:
+1. Execute o script principal:
    ```bash
    python core_rank.py
    ```
 
-3. Os resultados serão salvos em:
-   - `ranking_esports_completo.csv`: Ranking completo
-   - `ranking_esports_top10.csv`: Apenas os 10 melhores times
+2. O script irá:
+   - Coletar dados de partidas da API do bo3.gg
+   - Construir o grafo de relacionamentos entre times
+   - Calcular o ranking usando PageRank
+   - Exibir a classificação completa no console
+   - Salvar os resultados em `ranking_teams.csv`
 
-## 📊 Saída
+## 📊 Exemplo de Saída
 
-O script gera dois arquivos CSV:
+```
+🏆 CLASSIFICAÇÃO COMPLETA DOS TIMES 🏆
+================================================================================
+#    TIME                                     ID          PONTUAÇÃO
+----------------------------------------------------------------------
+1    Time 21241                               21241          100.00
+2    Geek Fam                                 21264           92.59
+3    ONIC Esports                             21287           44.35
+4    EVOS Icon                                21175           44.13
+5    Time 21238                               21238           38.38
+...
 
-1. `ranking_esports_completo.csv`: Contém o ranking completo de todos os times analisados
-2. `ranking_esports_top10.csv`: Contém apenas os 10 melhores times
+📊 ESTATÍSTICAS
+--------------------------------------------------------------------------------
+Total de times: 66
+Maior pontuação: 100.00
+Menor pontuação: 1.86
+Média de pontuação: 10.87
+```
 
-Cada arquivo contém as seguintes colunas:
-- `Time`: Nome do time
-- `Score`: Pontuação calculada pelo PageRank (0 a 1)
+## 🛠️ Estrutura do Projeto
 
-## 🤝 Contribuição
+- `core_rank.py`: Script principal com a lógica de ranking
+- `requirements.txt`: Dependências do projeto
+- `ranking_teams.csv`: Ranking completo gerado
+- `.venv/`: Ambiente virtual (não versionado)
+
+## 🔧 Personalização
+
+Você pode personalizar o comportamento do script modificando as seguintes constantes em `core_rank.py`:
+
+- `START_TEAM_ID`: ID do time inicial para busca (padrão: ONIC Esports)
+- `DISCIPLINE_ID`: ID da modalidade esportiva (padrão: 8 para Mobile Legends)
+- `MAX_DEPTH`: Profundidade máxima de busca de partidas (padrão: 1)
+
+## 🤝 Como Contribuir
 
 1. Faça um Fork do projeto
-2. Crie uma Branch para sua Feature (`git checkout -b feature/FeatureIncrivel`)
+2. Crie uma Branch para sua Feature (`git checkout -b feature/NovaFeature`)
 3. Adicione suas mudanças (`git add .`)
-4. Comite suas mudanças (`git commit -m 'Adicionando uma Feature incrível!`)
-5. Faça o Push da Branch (`git push origin feature/FeatureIncrivel`)
+4. Comite suas mudanças (`git commit -m 'Adiciona nova funcionalidade'`)
+5. Faça o Push da Branch (`git push origin feature/NovaFeature`)
 6. Abra um Pull Request
 
 ## 📄 Licença
 
-Este projeto está sob a licença MIT - veja o arquivo [LICENSE](LICENSE) para detalhes.
+Distribuído sob a licença MIT. Veja `LICENSE` para mais informações.
 
-## 🙏 Agradecimentos
+## ✉️ Contato
 
-- [BO3.gg](https://bo3.gg) pela disponibilização da API
-- Desenvolvedores das bibliotecas Python utilizadas
+Vitor - [@seu_twitter](https://twitter.com/seu_twitter) - seu.email@exemplo.com
 
----
-
-Desenvolvido com ❤️ por [Seu Nome] - [@seu-usuario](https://github.com/seu-usuario)
+Link do Projeto: [https://github.com/Karmaroc/Rank](https://github.com/Karmaroc/Rank)
